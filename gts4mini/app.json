@@ -1,0 +1,62 @@
+{
+	"configVersion": "v2",
+	"app": {
+		"appId": 1010103,
+		"appName": "AmazTaskEr",
+		"appType": "app",
+		"version": {
+			"code": 1,
+			"name": "0.1.0"
+		},
+		"icon": "icon.png",
+		"vender": "dar",
+		"description": "Checklist"
+	},
+	"permissions": [
+		"device:os.local_storage"
+	],
+	"runtime": {
+		"apiVersion": {
+			"compatible": "1.0.0",
+			"target": "1.0.1",
+			"minVersion": "1.0.0"
+		}
+	},
+	"debug": false,
+	"targets": {
+		"gts4mini": {
+			"module": {
+				"page": {
+					"pages": [
+						"page/index",
+						"page/add",
+						"page/groups",
+						"page/repeats",
+						"page/pick",
+						"page/color",
+						"page/marks",
+						"page/wheel",
+						"page/text"
+					]
+				}
+			},
+			"platforms": [
+				{
+					"name": "gts4mini",
+					"deviceSource": 246
+				},
+				{
+					"name": "gts4mini-w",
+					"deviceSource": 247
+				}
+			],
+			"designWidth": 336
+		}
+	},
+	"i18n": {
+		"ru-RU": {
+			"appName": "AmazTaskEr"
+		}
+	},
+	"defaultLanguage": "ru-RU"
+}
