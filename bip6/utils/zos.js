@@ -38,13 +38,6 @@ export const ZUI = Object.assign({}, zui, {
 	createWidget: (type, opts) => zui.createWidget(type, scaleOpts(opts))
 })
 
-// клавиатура AmazKeyboard получает настоящий модуль интерфейса и уже пересчитанную область
-export const KB_UI = zui
-
-export function kbRect(r) {
-	return scaleOpts(r)
-}
-
 export function gotoPage(url) {
 	router.push({ url })
 }
