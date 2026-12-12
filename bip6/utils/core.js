@@ -4,15 +4,15 @@
 
 export const COLORS = [
 	{ n: 'Красный', v: 0xd32f2f },
-	{ n: 'Жёлтый', v: 0xfdd835 },
-	{ n: 'Синий', v: 0x1e63d0 },
-	{ n: 'Зелёный', v: 0x2e8b3d },
 	{ n: 'Оранжевый', v: 0xef6c00 },
+	{ n: 'Жёлтый', v: 0xfdd835 },
+	{ n: 'Зелёный', v: 0x2e8b3d },
+	{ n: 'Синий', v: 0x1e63d0 },
 	{ n: 'Фиолетовый', v: 0x7b3fb5 },
-	{ n: 'Белый', v: 0xffffff },
-	{ n: 'Чёрный', v: 0x000000 }
+	{ n: 'Чёрный', v: 0x000000 },
+	{ n: 'Белый', v: 0xffffff }
 ]
-export const WHITE = 6
+export const WHITE = 7
 
 export const REPEATS = [
 	{ v: 'never', n: 'Никогда' },
@@ -121,10 +121,10 @@ function norm(name) {
 	return name.trim().toLowerCase().replace(/ё/g, 'е')
 }
 
-// одинаковые — с одним названием в одной группе
+// одинаковые — с одним названием в одной группе; выполненная задача уже не мешает
 export function isDuplicate(data, g, name) {
 	const same = (x) => x.g === g && norm(x.n) === norm(name)
-	return data.tasks.some(same) || data.rules.some(same)
+	return data.tasks.some((x) => !x.done && same(x)) || data.rules.some(same)
 }
 
 // убрать просроченное и выполненное в прошлые дни, добавить подошедшие повторы
@@ -166,7 +166,7 @@ export function toggleDone(data, id, now) {
 
 export function newDraft(data, now) {
 	const day = today(now)
-	return { g: data.cur, n: '', c: WHITE, day, rep: 'never', wd: 1 << weekday(day), months: 4095, every: 2, dl: { days: 1, min: 1 } }
+	return { g: data.cur, n: '', c: WHITE, day, rep: 'never', wd: 1 << weekday(day), months: 4095, every: 2, dl: null }
 }
 
 // текст ошибки или пустая строка

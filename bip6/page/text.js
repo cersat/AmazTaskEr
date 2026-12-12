@@ -18,7 +18,7 @@ Page({
 			inputType: inputType.CHAR,
 			text: cfg.value || '',
 			onComplete: (_, result) => {
-				const value = String(result.data || '').trim().slice(0, cfg.max)
+				const value = String(result.data || '').trim().slice(0, cfg.max).trim()
 				if (value) cfg.onDone(value)
 				close()
 			},

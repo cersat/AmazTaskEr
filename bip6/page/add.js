@@ -48,7 +48,7 @@ Page({
 			y += ROW
 		}
 
-		row(f.n || 'Ввести название', () => open('text', { title: 'Название', value: f.n, max: 18, onDone: (v) => (f.n = v) }))
+		row(f.n || 'Ввести название', () => open('text', { title: 'Название', value: f.n, max: 36, onDone: (v) => (f.n = v) }))
 
 		const group = data.groups.find((g) => g.id === f.g)
 		row('Группа: ' + (group ? group.n : '?'), () =>
